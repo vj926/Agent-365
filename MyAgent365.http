@@ -1,0 +1,6 @@
+@MyAgent365_HostAddress = http://localhost:5279
+
+GET {{MyAgent365_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

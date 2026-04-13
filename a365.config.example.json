@@ -1,0 +1,21 @@
+{
+  "tenantId": "<YOUR-ENTRA-TENANT-ID>",
+  "subscriptionId": "<YOUR-AZURE-SUBSCRIPTION-ID>",
+  "resourceGroup": "<your-resource-group-name>",
+  "location": "australiaeast",
+  "environment": "prod",
+  "needDeployment": true,
+  "graphBaseUrl": "https://graph.microsoft.com",
+  "clientAppId": "<YOUR-CLIENT-APP-ID-FROM-ENTRA>",
+  "appServicePlanName": "<your-app-service-plan-name>",
+  "appServicePlanSku": "F1",
+  "webAppName": "<globally-unique-webapp-name>",
+  "agentIdentityDisplayName": "<AgentName> Identity",
+  "agentBlueprintDisplayName": "<AgentName> Blueprint",
+  "agentUserPrincipalName": "<agentusername>@<yourtenant>.onmicrosoft.com",
+  "agentUserDisplayName": "<AgentName> Agent User",
+  "managerEmail": "admin@<yourtenant>.onmicrosoft.com",
+  "agentUserUsageLocation": "US",
+  "deploymentProjectPath": "<path-to-your-dotnet-project>",
+  "agentDescription": "<AgentName> - Agent 365 Agent"
+}

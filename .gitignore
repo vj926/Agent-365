@@ -1,0 +1,85 @@
+# ============================================================
+# Agent 365 — Sensitive & Generated Files (DO NOT COMMIT)
+# ============================================================
+
+# Agent 365 config files (contain secrets, subscription IDs, tenant IDs)
+a365.config.json
+a365.generated.config.json
+
+# Environment files (contain tokens, client secrets)
+.env
+*.env
+.env.*
+!.env.example
+
+# Token files
+*.txt
+fic-token*.txt
+_token.txt
+
+# Azure credentials
+az-login*.txt
+az-status.txt
+decode-jwt.ps1
+
+# App settings with secrets
+appsettings.json
+appsettings.*.json
+!appsettings.example.json
+
+# ============================================================
+# .NET Build Artifacts
+# ============================================================
+bin/
+obj/
+publish/
+*.user
+*.suo
+app.zip
+*.zip
+
+# NuGet
+*.nupkg
+*.snupkg
+.nuget/
+packages/
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+# ============================================================
+# IDE & OS Files
+# ============================================================
+
+# VS Code
+.vscode/
+
+# Visual Studio
+.vs/
+*.rsuser
+
+# Windows
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# macOS
+.DS_Store
+
+# ============================================================
+# Logs & Temp
+# ============================================================
+logs/
+*.log
+*.tmp
+*.temp
+__pycache__/
+*.pyc
+.venv/
+.python-version
+
+# ============================================================
+# Manifest package (generated, not source)
+# ============================================================
+manifest/manifest.zip
+manifest/manifest_check/
