@@ -3,7 +3,7 @@
 > **Author**: Generated from live session  
 > **Date**: April 13, 2026  
 > **CLI Version**: `a365 v1.1.132-preview`  
-> **Environment**: M365 Demo Tenant (`M365t09313528.onmicrosoft.com`)
+> **Environment**: M365 Demo Tenant (`<TENANT_DOMAIN>`)
 
 ---
 
@@ -154,7 +154,7 @@ The wizard will prompt for:
 
 | Prompt | Example Value | Notes |
 |--------|--------------|-------|
-| **Client App ID** | `f82f194f-710a-4ffc-8ba1-282344b648ce` | From Step 3 |
+| **Client App ID** | `<CLIENT_APP_ID>` | From Step 3 |
 | **Agent Name** | `Agent365Test` | Your agent name |
 | **Deployment Path** | `C:\MyAgent365` | .NET project folder |
 | **Resource Group** | `vijnukala-agent365-rg` | Press Enter for default |
@@ -162,7 +162,7 @@ The wizard will prompt for:
 | **App Service Plan** | `vijnukala-agent365-rg-plan` | Press Enter for default |
 | **Region** | `australiaeast` | Choose low-traffic region |
 | **SKU** | `F1` (Free) | For dev/test |
-| **Manager Email** | `admin@M365t09313528.onmicrosoft.com` | Tenant admin |
+| **Manager Email** | `<TENANT_ADMIN_UPN>` | Tenant admin |
 | **Custom Permissions** | `N` | Skip for basic setup |
 
 ### Config File Location
@@ -173,14 +173,14 @@ C:\Users\<username>\a365.config.json
 ### Key Config Settings
 ```json
 {
-  "tenantId": "98430660-2a7e-4e6b-b49c-800a8ba8b657",
-  "subscriptionId": "bbdbea66-45a5-4938-b265-d10f9ebc51dd",
+  "tenantId": "<TENANT_ID>",
+  "subscriptionId": "<SUBSCRIPTION_ID>",
   "resourceGroup": "vijnukala-agent365-rg",
   "location": "australiaeast",
-  "clientAppId": "f82f194f-710a-4ffc-8ba1-282344b648ce",
+  "clientAppId": "<CLIENT_APP_ID>",
   "appServicePlanSku": "F1",
   "webAppName": "agent365test-vjn-webapp",
-  "agentUserPrincipalName": "agent365test@M365t09313528.onmicrosoft.com"
+  "agentUserPrincipalName": "<AGENT_USER_UPN>"
 }
 ```
 
@@ -295,15 +295,15 @@ a365 create-instance
 | Component | Value |
 |-----------|-------|
 | **Agent Identity** | App registration for the agent |
-| **Agent User** | `agent365test@M365t09313528.onmicrosoft.com` |
+| **Agent User** | `<AGENT_USER_UPN>` |
 | **Graph Permissions** | Mail, Teams, Files, SharePoint |
 | **appsettings.json** | Updated with agent config |
 
 ### Agent User Details (Example)
 ```
-Agent Identity ID : 83f54103-67e2-45fb-b83a-1c84bb82a270
-Agent User ID     : 0d601eb1-ccaf-4590-94fd-dba7649e1475
-Agent UPN         : agent365test@M365t09313528.onmicrosoft.com
+Agent Identity ID : <AGENT_IDENTITY_ID>
+Agent User ID     : <AGENT_USER_ID>
+Agent UPN         : <AGENT_USER_UPN>
 ```
 
 > ⚠️ Assign an **Exchange Online license** to the agent user in M365 Admin Center  
@@ -363,10 +363,10 @@ Use the agent identity to send emails via Microsoft Graph API.
 
 ### Get Access Token (PowerShell)
 ```powershell
-$tenantId     = "98430660-2a7e-4e6b-b49c-800a8ba8b657"
-$clientId     = "6383c9ae-6422-4f30-b14e-7b3ca6334b5d"  # Blueprint App ID
+$tenantId     = "<TENANT_ID>"
+$clientId     = "<BLUEPRINT_APP_ID>"  # Blueprint App ID
 $clientSecret = "<from a365.generated.config.json>"
-$agentUserId  = "0d601eb1-ccaf-4590-94fd-dba7649e1475"
+$agentUserId  = "<AGENT_USER_ID>"
 
 $tokenBody = @{
     client_id     = $clientId
@@ -419,7 +419,7 @@ Invoke-RestMethod -Method Post `
 │  ┌──────────────────┐    ┌──────────────────────────┐   │
 │  │  Client App Reg  │    │  Agent Identity Blueprint │   │
 │  │  (CLI Auth)      │    │  (Digital Worker ID)      │   │
-│  │  f82f194f-...    │    │  6383c9ae-...             │   │
+│  │  <CLIENT_APP_ID> │    │  <BLUEPRINT_APP_ID>       │   │
 │  └──────────────────┘    └──────────────────────────┘   │
 │                                    │                     │
 │                          ┌─────────▼──────────┐         │
@@ -441,11 +441,11 @@ Invoke-RestMethod -Method Post `
 ### Key IDs (Session Example)
 | Component | ID |
 |-----------|---|
-| Tenant | `98430660-2a7e-4e6b-b49c-800a8ba8b657` |
-| Client App | `f82f194f-710a-4ffc-8ba1-282344b648ce` |
-| Blueprint | `6383c9ae-6422-4f30-b14e-7b3ca6334b5d` |
-| Agent Identity | `83f54103-67e2-45fb-b83a-1c84bb82a270` |
-| Agent User | `0d601eb1-ccaf-4590-94fd-dba7649e1475` |
+| Tenant | `<TENANT_ID>` |
+| Client App | `<CLIENT_APP_ID>` |
+| Blueprint | `<BLUEPRINT_APP_ID>` |
+| Agent Identity | `<AGENT_IDENTITY_ID>` |
+| Agent User | `<AGENT_USER_ID>` |
 | Web App URL | `https://agent365test-vjn-webapp.azurewebsites.net` |
 
 ---

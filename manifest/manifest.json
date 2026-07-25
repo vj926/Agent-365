@@ -1,6 +1,6 @@
 {
   "$schema": "https://developer.microsoft.com/en-us/json-schemas/teams/vdevPreview/MicrosoftTeams.schema.json",
-  "id": "6383c9ae-6422-4f30-b14e-7b3ca6334b5d",
+  "id": "<BLUEPRINT_APP_ID>",
   "name": {
     "short": "Agent365Test Blueprint",
     "full": "Agent365Test Blueprint"
@@ -25,7 +25,7 @@
   },
   "agenticUserTemplates": [
     {
-      "id": "7b0926a6-c4ee-445a-a913-bd054594bd09",
+      "id": "<AGENTIC_USER_TEMPLATE_ID>",
       "file": "agenticUserTemplateManifest.json"
     }
   ]
